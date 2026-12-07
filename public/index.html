@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SortWise — the waste-sorting agent</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">♻️</span><div><h1>SortWise</h1><p>The waste-sorting agent — ask it before you bin it.</p></div></div>
+  <div class="top-actions">
+    <button id="demoBtn" class="btn ghost" title="Runs the 3-item demo script">▶ Run demo</button>
+    <button id="exportBtn" class="btn ghost" title="Download your weekly log as JSON">⬇ Export log</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="chat-col">
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <div id="chips" class="chips"></div>
+    <form id="form" class="composer">
+      <input id="input" type="text" autocomplete="off" placeholder='Try "banana peel", "baterai", or "pizza box"…'>
+      <button type="submit" class="btn primary">Ask →</button>
+    </form>
+    <p class="fine">SortWise is a deterministic reasoning agent: every answer shows its reasoning trace. No account, no API key, nothing leaves your browser except the words you type — and those stay on this machine.</p>
+  </section>
+
+  <aside class="side-col">
+    <div class="card score-card">
+      <h2>Your week</h2>
+      <div class="score-row">
+        <div class="ring" id="ring"><span id="rate">—</span></div>
+        <div>
+          <div class="big" id="grade">Log your first item</div>
+          <div class="muted" id="counts">0 items logged</div>
+        </div>
+      </div>
+      <div id="catBars" class="cat-bars"></div>
+      <p class="muted" id="reportTip"></p>
+    </div>
+
+    <div class="card">
+      <h2>Weekly log <button id="clearLog" class="mini">clear</button></h2>
+      <ul id="log" class="log"></ul>
+      <p class="muted" id="logEmpty">Nothing logged yet — sort an item, then tap “Log it”.</p>
+    </div>
+
+    <div class="card">
+      <h2>The 5 bins</h2>
+      <ul id="cats" class="cats"></ul>
+    </div>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
